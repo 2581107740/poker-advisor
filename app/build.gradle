@@ -19,7 +19,7 @@ android {
             // Chaquopy embeds CPython; pip installs pure-python wheels only.
             // Pillow ships as a chaquopy binary wheel — pin a supported version.
             pip {
-                install "Pillow==10.4.0"
+                install "Pillow"
             }
         }
         ndk {
