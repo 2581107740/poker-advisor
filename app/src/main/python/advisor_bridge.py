@@ -3,25 +3,41 @@
 Wraps vision.analyze_screenshot + engine.get_advice for the Kotlin side:
 `analyze_frame(rgba_bytes, width, height) -> "ACTION|size|equity|reasoning"`
 
-The poker_advisor algorithm modules (engine.py, vision.py, suits.py) are
-bundled next to this file in src/main/python and importable by name.
+Chaquopy packages python files into APK assets; __file__ is a virtual asset
+path, NOT a real filesystem location, so reading sibling PNG/JSON via os.path
+fails silently -> TemplateBank fell back to font templates and recognition
+collapsed. Fix: bake template PNGs + layout into embedded_assets (python bytes
+loaded as a module) and materialize them into a REAL writable files dir on
+first run, then point the template/layout env vars there.
 """
 from __future__ import annotations
 
 import logging
+import os
 import random
 import traceback
 
-import os
+import embedded_assets
 
-# Chaquopy exposes the app-private files dir through the host activity;
-# the Kotlin side can also inject it. Default to a writable tmp path.
-# Templates ship next to this file in src/main/python/templates_real/.
-# Chaquopy unpacks the python dir onto the app-private storage at runtime,
-# so the real templates are reachable by path relative to this file.
-_HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault("POKER_ADVISOR_TEMPLATE_DIR",
-                      os.path.join(_HERE, "templates_real"))
+_REAL_ASSET_DIR = os.path.join(os.path.expanduser("~"), "pa_assets")
+_TPL_DIR = os.path.join(_REAL_ASSET_DIR, "templates_real")
+_LAYOUT_FILE = os.path.join(_REAL_ASSET_DIR, "layout.json")
+
+
+def _materialize_assets():
+    try:
+        os.makedirs(_TPL_DIR, exist_ok=True)
+        have = any(f.startswith("rank_") for f in os.listdir(_TPL_DIR))
+        if not have:
+            embedded_assets.write_to_dir(_TPL_DIR)
+        embedded_assets.write_layout(_LAYOUT_FILE)
+    except Exception:
+        pass
+    os.environ["POKER_ADVISOR_TEMPLATE_DIR"] = _TPL_DIR
+    os.environ["POKER_ADVISOR_LAYOUT"] = _LAYOUT_FILE
+
+
+_materialize_assets()
 
 import engine
 import vision
@@ -42,6 +58,10 @@ def _ensure_init():
         _bank = vision.TemplateBank()
 
 
+def _fmt(cards):
+    return "".join(vision.RANKS[c // 4] + vision.SUITS[c % 4] for c in cards)
+
+
 def analyze_frame(buf, width, height):
     """Analyze one tight-packed RGBA frame; return the overlay wire string.
 
@@ -52,20 +72,12 @@ def analyze_frame(buf, width, height):
     try:
         _ensure_init()
         im = vision.coerce_image(bytes(buf), size=(int(width), int(height)))
-        global _frames
-        try:
-            _frames += 1
-        except NameError:
-            _frames = 1
         st = vision.analyze_screenshot(im, layout=_layout, bank=_bank)
         key = (tuple(st.hero_cards), tuple(st.board_cards),
                round(st.pot, 1), round(st.to_call, 1))
 
-        def _fmt(cards):
-            return "".join(vision.RANKS[c // 4] + vision.SUITS[c % 4] for c in cards)
-
-        # Diagnostic first: always surface what was actually recognized plus
-        # the real capture resolution, so field calibration needs no adb.
+        # Diagnostic first: always surface what was recognized plus the real
+        # capture resolution, so field calibration needs no adb.
         if len(st.hero_cards) != 2:
             diag = (f"res{int(width)}x{int(height)} h{len(st.hero_cards)}"
                     f"b{len(st.board_cards)} " + _fmt(st.hero_cards) + "/" + _fmt(st.board_cards))
