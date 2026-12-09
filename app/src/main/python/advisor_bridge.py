@@ -52,6 +52,11 @@ def analyze_frame(buf, width, height):
     try:
         _ensure_init()
         im = vision.coerce_image(bytes(buf), size=(int(width), int(height)))
+        global _frames
+        try:
+            _frames += 1
+        except NameError:
+            _frames = 1
         st = vision.analyze_screenshot(im, layout=_layout, bank=_bank)
         key = (tuple(st.hero_cards), tuple(st.board_cards),
                round(st.pot, 1), round(st.to_call, 1))
@@ -75,6 +80,6 @@ def analyze_frame(buf, width, height):
         reasons = " / ".join(adv.reasoning[:3])
         hand = _fmt(st.hero_cards) + "/" + _fmt(st.board_cards)
         return f"{adv.action}|{adv.sizing:g}|{adv.equity:.0%}|{hand} " + reasons
-    except Exception:
+    except Exception as e:
         log.error("analyze_frame failed\n%s", traceback.format_exc())
-        return "error|0|0|see logcat"
+        return "err|0|0|" + type(e).__name__ + ":" + str(e)[:40]
