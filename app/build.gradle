@@ -16,6 +16,7 @@ android {
         versionName "0.1.0"
 
         python {
+            buildPython "python3.10"
             // Chaquopy embeds CPython; pip installs pure-python wheels only.
             // Pillow ships as a chaquopy binary wheel — pin a supported version.
             pip {
