@@ -34,16 +34,14 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Locate APK output
+      - name: Stage APK
         run: |
-          echo "=== all apk files ==="
-          find . -name '*.apk' -type f 2>/dev/null
-          echo "=== apk debug dir ==="
-          ls -laR app/build/outputs/apk/ 2>/dev/null || echo "no apk output dir"
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/poker-advisor.apk
+          ls -la dist/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: poker-advisor-apk
-          path: '**/outputs/apk/**/*.apk'
-          if-no-files-found: error
+          path: dist/poker-advisor.apk
