@@ -32,12 +32,18 @@ jobs:
       - name: Build Debug APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          echo "python3.10 = $(which python3.10 || echo missing)"
           ./gradlew assembleDebug --no-daemon --stacktrace
 
+      - name: Locate APK output
+        run: |
+          echo "=== all apk files ==="
+          find . -name '*.apk' -type f 2>/dev/null
+          echo "=== apk debug dir ==="
+          ls -laR app/build/outputs/apk/ 2>/dev/null || echo "no apk output dir"
+
       - name: Upload APK
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: poker-advisor-apk
-          path: 'app/build/outputs/apk/debug/*.apk'
+          path: '**/outputs/apk/**/*.apk'
+          if-no-files-found: error
