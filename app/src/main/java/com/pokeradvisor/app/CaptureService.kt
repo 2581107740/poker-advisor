@@ -56,7 +56,7 @@ class CaptureService : Service() {
                 val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
                 projection = mpm.getMediaProjection(projectionResultCode, projectionResultData!!)
                 startCapture()
-                OverlayBus.post("capture live ${'${'}0}")
+                OverlayBus.post("capture running")
             } catch (t: Throwable) {
                 OverlayBus.post("capture err: " + t.javaClass.simpleName + " — reopen app")
                 Log.e(TAG, "projection/capture failed", t)
