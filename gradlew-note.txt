@@ -1,0 +1,4 @@
+The gradle wrapper JAR is binary and must be fetched once:
+  cd android && gradle wrapper   (if gradle installed)
+or copy gradle-wrapper.jar from any gradle 8.x distribution.
+Then: ./gradlew assembleDebug
