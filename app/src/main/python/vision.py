@@ -28,7 +28,7 @@ log = logging.getLogger("vision")
 TEMPLATE_DIR = os.environ.get(
     "POKER_ADVISOR_TEMPLATE_DIR",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates"))
-LAYOUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "layout.json")
+LAYOUT_PATH = os.environ.get("POKER_ADVISOR_LAYOUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "layout.json"))
 
 RANKS = "23456789TJQKA"
 SUITS = "shdc"
@@ -674,6 +674,34 @@ def detect_board_slots(im, layout):
     return xs if xs else list(bc["xs"])
 
 
+def _scale_layout(layout, sx, sy):
+    """Return a copy of layout with all pixel coords scaled by (sx, sy)."""
+    import copy
+    lay = copy.deepcopy(layout)
+    def sx_(v): return int(round(v * sx))
+    def sy_(v): return int(round(v * sy))
+    for key in ("board_cards", "hero_cards"):
+        if key in lay:
+            c = lay[key]
+            c["y"] = sy_(c["y"]); c["w"] = sx_(c["w"]); c["h"] = sy_(c["h"])
+            c["xs"] = [sx_(x) for x in c["xs"]]
+            if "scan_x0" in c: c["scan_x0"] = sx_(c["scan_x0"])
+            if "scan_x1" in c: c["scan_x1"] = sx_(c["scan_x1"])
+    for roi_key in ("rank_roi", "suit_roi", "board_suit_roi", "hero_suit_roi"):
+        if roi_key in lay:
+            r = lay[roi_key]
+            lay[roi_key] = [sx_(r[0]), sy_(r[1]), sx_(r[2]), sy_(r[3])]
+    for key, roi in lay.get("number_rois", {}).items():
+        if "rect" in roi:
+            r = roi["rect"]
+            roi["rect"] = [sx_(r[0]), sy_(r[1]), sx_(r[2]), sy_(r[3])]
+    for br in lay.get("bet_rois", []):
+        if "rect" in br:
+            r = br["rect"]
+            br["rect"] = [sx_(r[0]), sy_(r[1]), sx_(r[2]), sy_(r[3])]
+    return lay
+
+
 def analyze_screenshot(source, layout: Optional[dict] = None,
                        bank: Optional[TemplateBank] = None) -> GameState:
     """Analyze one screenshot (path or PIL Image) into a GameState.
@@ -683,6 +711,12 @@ def analyze_screenshot(source, layout: Optional[dict] = None,
     im = coerce_image(source)
     layout = layout or load_layout()
     bank = bank or TemplateBank()
+    # resolution adaptation: layout coords are calibrated for the reference
+    # resolution in layout["resolution"]; scale every coordinate to the actual
+    # frame size so a differently-sized capture stays aligned.
+    ref = layout.get("resolution")
+    if ref and ref[0] and im.size[0] and (ref[0] != im.size[0] or ref[1] != im.size[1]):
+        layout = _scale_layout(layout, im.size[0] / ref[0], im.size[1] / ref[1])
     st = GameState()
     confs: List[float] = []
     raw: Dict = {"cards": [], "numbers": {}}
