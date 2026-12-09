@@ -24,15 +24,48 @@ _TPL_DIR = os.path.join(_REAL_ASSET_DIR, "templates_real")
 _LAYOUT_FILE = os.path.join(_REAL_ASSET_DIR, "layout.json")
 
 
+ASSET_ERROR = ""
+
+
+def _writable_home():
+    """Pick a genuinely writable base dir inside the Android app sandbox.
+    expanduser("~") is unreliable on Android; prefer the app files dir that
+    Chaquopy guarantees, falling back through a few candidates."""
+    cands = []
+    h = os.path.expanduser("~")
+    if h and h not in ("/", "~"):
+        cands.append(h)
+    cands.append("/data/data/com.pokeradvisor.app/files")
+    cands.append("/data/user/0/com.pokeradvisor.app/files")
+    for c in cands:
+        try:
+            os.makedirs(c, exist_ok=True)
+            probe = os.path.join(c, ".wprobe")
+            with open(probe, "w") as fh:
+                fh.write("x")
+            os.remove(probe)
+            return c
+        except Exception:
+            continue
+    return cands[-1]
+
+
 def _materialize_assets():
+    global ASSET_ERROR, _REAL_ASSET_DIR, _TPL_DIR, _LAYOUT_FILE
     try:
+        base = _writable_home()
+        _REAL_ASSET_DIR = os.path.join(base, "pa_assets")
+        _TPL_DIR = os.path.join(_REAL_ASSET_DIR, "templates_real")
+        _LAYOUT_FILE = os.path.join(_REAL_ASSET_DIR, "layout.json")
         os.makedirs(_TPL_DIR, exist_ok=True)
-        have = any(f.startswith("rank_") for f in os.listdir(_TPL_DIR))
+        have = os.path.isdir(_TPL_DIR) and any(f.startswith("rank_") for f in os.listdir(_TPL_DIR))
         if not have:
             embedded_assets.write_to_dir(_TPL_DIR)
         embedded_assets.write_layout(_LAYOUT_FILE)
-    except Exception:
-        pass
+        n = len(os.listdir(_TPL_DIR)) if os.path.isdir(_TPL_DIR) else 0
+        ASSET_ERROR = "" if n > 0 else "no_tpl_written"
+    except Exception as e:
+        ASSET_ERROR = type(e).__name__ + ":" + str(e)[:30]
     os.environ["POKER_ADVISOR_TEMPLATE_DIR"] = _TPL_DIR
     os.environ["POKER_ADVISOR_LAYOUT"] = _LAYOUT_FILE
 
@@ -79,8 +112,10 @@ def analyze_frame(buf, width, height):
         # Diagnostic first: always surface what was recognized plus the real
         # capture resolution, so field calibration needs no adb.
         if len(st.hero_cards) != 2:
+            nt = len(getattr(_bank, "glyphs", {}) or {})
+            tag = f"tpl{nt}" + ("/" + ASSET_ERROR if ASSET_ERROR else "")
             diag = (f"res{int(width)}x{int(height)} h{len(st.hero_cards)}"
-                    f"b{len(st.board_cards)} " + _fmt(st.hero_cards) + "/" + _fmt(st.board_cards))
+                    f"b{len(st.board_cards)} {tag} " + _fmt(st.hero_cards) + "/" + _fmt(st.board_cards))
             if diag != _last_key:
                 _last_key = diag
                 return f"scan|0|{st.confidence:.0%}|{diag}"
