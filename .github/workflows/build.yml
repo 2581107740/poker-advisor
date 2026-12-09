@@ -17,38 +17,21 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup gradle wrapper
-        run: |
-          # gradle-wrapper.jar 不在仓库(二进制), 用gradle生成本地wrapper
-          # ubuntu runner 预装了 android sdk ($ANDROID_HOME) 和 gradle
-          ls -la gradlew 2>/dev/null || echo "no gradlew script"
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-
       - name: Install gradle 8.9 and generate wrapper
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip -O /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /opt
-          ln -sf /opt/gradle-8.9/bin/gradle /usr/local/bin/gradle
-          gradle wrapper --gradle-version 8.9 --distribution-type bin
+          /opt/gradle-8.9/bin/gradle wrapper --gradle-version 8.9 --distribution-type bin
           chmod +x gradlew
-          ls -la gradlew gradle/wrapper/
 
       - name: Build Debug APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log | tail -40
+          ./gradlew assembleDebug --no-daemon --stacktrace --warning-mode all
 
       - name: Upload APK
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: poker-advisor-apk
-          path: 'app/build/outputs/apk/**/*.apk'
-
-      - name: Upload build log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
+          path: 'app/build/outputs/apk/debug/*.apk'
