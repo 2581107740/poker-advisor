@@ -39,6 +39,7 @@ class CaptureService : Service() {
     private var worker: Handler? = null
     private var workerThread: HandlerThread? = null
     @Volatile private var busy = false
+    @Volatile private var errCount = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -51,9 +52,17 @@ class CaptureService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (projection == null && projectionResultData != null) {
-            val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-            projection = mpm.getMediaProjection(projectionResultCode, projectionResultData!!)
-            startCapture()
+            try {
+                val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                projection = mpm.getMediaProjection(projectionResultCode, projectionResultData!!)
+                startCapture()
+                OverlayBus.post("capture live ${'${'}0}")
+            } catch (t: Throwable) {
+                OverlayBus.post("capture err: " + t.javaClass.simpleName + " — reopen app")
+                Log.e(TAG, "projection/capture failed", t)
+            }
+        } else if (projectionResultData == null) {
+            OverlayBus.post("no capture consent — redo step2")
         }
         return START_STICKY
     }
@@ -67,15 +76,21 @@ class CaptureService : Service() {
         val height = metrics.heightPixels
         val dpi = metrics.densityDpi
 
-        reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
-        virtualDisplay = projection?.createVirtualDisplay(
-            "advisor",
-            width, height, dpi,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            reader!!.surface, null, null
-        )
-        Log.i(TAG, "capture started ${width}x${height}")
-        scheduleTick(width, height)
+        try {
+            reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            virtualDisplay = projection?.createVirtualDisplay(
+                "advisor",
+                width, height, dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                reader!!.surface, null, null
+            )
+            Log.i(TAG, "capture started ${width}x${height}")
+            OverlayBus.post("capturing ${width}x${height} …")
+            scheduleTick(width, height)
+        } catch (t: Throwable) {
+            OverlayBus.post("virtualdisplay err: " + t.javaClass.simpleName)
+            Log.e(TAG, "startCapture failed", t)
+        }
     }
 
     private fun scheduleTick(width: Int, height: Int) {
@@ -114,6 +129,10 @@ class CaptureService : Service() {
             OverlayBus.post(adviceText)
         } catch (t: Throwable) {
             Log.e(TAG, "analyze error", t)
+            errCount++
+            if (errCount <= 3 || errCount % 20 == 0) {
+                OverlayBus.post("analyze err: " + t.javaClass.simpleName + " x" + errCount)
+            }
         } finally {
             busy = false
         }
