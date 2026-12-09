@@ -1,0 +1,507 @@
+{
+ "comment": "识别区域坐标（绝对像素）。预设名=分辨率；rank_roi/suit_roi 为牌槽内相对坐标。",
+ "presets": {
+  "sim_1280x720": {
+   "resolution": [
+    1280,
+    720
+   ],
+   "board_cards": {
+    "y": 196,
+    "w": 84,
+    "h": 118,
+    "xs": [
+     398,
+     502,
+     606,
+     710,
+     814
+    ]
+   },
+   "hero_cards": {
+    "y": 470,
+    "w": 84,
+    "h": 118,
+    "xs": [
+     550,
+     646
+    ]
+   },
+   "rank_roi": [
+    4,
+    4,
+    32,
+    24
+   ],
+   "suit_roi": [
+    6,
+    36,
+    26,
+    28
+   ],
+   "number_rois": {
+    "pot": {
+     "rect": [
+      540,
+      128,
+      200,
+      40
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "hero_stack": {
+     "rect": [
+      540,
+      620,
+      200,
+      36
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "to_call": {
+     "rect": [
+      500,
+      664,
+      280,
+      32
+     ],
+     "scale": 2,
+     "invert": true
+    }
+   },
+   "bet_rois": [
+    {
+     "rect": [
+      200,
+      330,
+      160,
+      30
+     ]
+    },
+    {
+     "rect": [
+      920,
+      330,
+      160,
+      30
+     ]
+    }
+   ],
+   "action_indicator": {
+    "points": [
+     [
+      180,
+      250
+     ],
+     [
+      1100,
+      250
+     ],
+     [
+      640,
+      560
+     ]
+    ],
+    "radius": 22,
+    "label": "dealer_or_turn"
+   },
+   "seat_hints": [
+    [
+     180,
+     250
+    ],
+    [
+     1100,
+     250
+    ],
+    [
+     640,
+     560
+    ]
+   ]
+  },
+  "phone_1080x2400": {
+   "resolution": [
+    1080,
+    2400
+   ],
+   "board_cards": {
+    "y": 700,
+    "w": 150,
+    "h": 210,
+    "xs": [
+     172,
+     352,
+     532,
+     712,
+     892
+    ]
+   },
+   "hero_cards": {
+    "y": 1650,
+    "w": 150,
+    "h": 210,
+    "xs": [
+     355,
+     575
+    ]
+   },
+   "rank_roi": [
+    8,
+    8,
+    58,
+    43
+   ],
+   "suit_roi": [
+    10,
+    66,
+    48,
+    50
+   ],
+   "number_rois": {
+    "pot": {
+     "rect": [
+      390,
+      480,
+      300,
+      60
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "hero_stack": {
+     "rect": [
+      390,
+      1960,
+      300,
+      56
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "to_call": {
+     "rect": [
+      340,
+      2040,
+      400,
+      52
+     ],
+     "scale": 2,
+     "invert": true
+    }
+   },
+   "bet_rois": [
+    {
+     "rect": [
+      140,
+      1100,
+      220,
+      50
+     ]
+    },
+    {
+     "rect": [
+      720,
+      1100,
+      220,
+      50
+     ]
+    }
+   ],
+   "action_indicator": {
+    "points": [
+     [
+      120,
+      860
+     ],
+     [
+      960,
+      860
+     ],
+     [
+      540,
+      1800
+     ]
+    ],
+    "radius": 30,
+    "label": "dealer_or_turn"
+   },
+   "seat_hints": [
+    [
+     120,
+     860
+    ],
+    [
+     960,
+     860
+    ],
+    [
+     540,
+     1800
+    ]
+   ]
+  },
+  "emu_1280x720": {
+   "resolution": [
+    1280,
+    720
+   ],
+   "board_cards": {
+    "y": 200,
+    "w": 70,
+    "h": 98,
+    "xs": [
+     440,
+     528,
+     616,
+     704,
+     792
+    ]
+   },
+   "hero_cards": {
+    "y": 500,
+    "w": 70,
+    "h": 98,
+    "xs": [
+     572,
+     658
+    ]
+   },
+   "rank_roi": [
+    3,
+    3,
+    26,
+    20
+   ],
+   "suit_roi": [
+    4,
+    30,
+    22,
+    24
+   ],
+   "number_rois": {
+    "pot": {
+     "rect": [
+      540,
+      130,
+      200,
+      36
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "hero_stack": {
+     "rect": [
+      540,
+      624,
+      200,
+      32
+     ],
+     "scale": 2,
+     "invert": true
+    },
+    "to_call": {
+     "rect": [
+      500,
+      662,
+      280,
+      30
+     ],
+     "scale": 2,
+     "invert": true
+    }
+   },
+   "bet_rois": [
+    {
+     "rect": [
+      200,
+      330,
+      160,
+      30
+     ]
+    },
+    {
+     "rect": [
+      920,
+      330,
+      160,
+      30
+     ]
+    }
+   ],
+   "action_indicator": {
+    "points": [
+     [
+      180,
+      250
+     ],
+     [
+      1100,
+      250
+     ],
+     [
+      640,
+      560
+     ]
+    ],
+    "radius": 22,
+    "label": "dealer_or_turn"
+   },
+   "seat_hints": [
+    [
+     180,
+     250
+    ],
+    [
+     1100,
+     250
+    ],
+    [
+     640,
+     560
+    ]
+   ]
+  },
+  "gg_1008x2232": {
+   "resolution": [
+    1008,
+    2232
+   ],
+   "_note": "GG Poker livembp 竖屏实测标定. 牌=白底大字符, 数字在牌左上角, 花色图案在数字下方牌左半. hero底牌并列. flop三张居中,turn/river向右扩展.",
+   "board_cards": {
+    "y": 1022,
+    "w": 90,
+    "h": 178,
+    "xs": [
+     158,
+     298,
+     438,
+     578,
+     718
+    ],
+    "dynamic_count": true,
+    "_comment": "pixel-verified 2026-12-10: card bodies x158-248/298-388/438-528(+corner radius), y1022-1200 tall cards with center watermark pip y1110-1195. pitch 140 -> turn x578 river x718 (unverified, no 4th/5th card in sample). slot_is_card white test hits top-right blank zone."
+   },
+   "hero_cards": {
+    "y": 1659,
+    "w": 90,
+    "h": 130,
+    "xs": [
+     48,
+     142
+    ],
+    "overlap": true,
+    "_comment": "pixel-verified: L card x44-140 y1659-1790, R card x135-284 y1657-1790 (overlap). slot x defines roi origin: digit rel x10-54 y3-65, pip rel x10-62 y66-98. R card wider but roi frame identical."
+   },
+   "rank_roi": [
+    8,
+    4,
+    40,
+    55
+   ],
+   "suit_roi": [
+    12,
+    54,
+    36,
+    42
+   ],
+   "rank_scale_note": "verified vs real_table.jpg: board digit top y+10 rel, hero digit top y+4 rel; shared roi y+3 covers both because to_bitmap crops to ink. suit pip starts y+56(board)/y+62(hero); roi y+62 fits both, watermark starts ~y+88 board / ~y+100 hero, roi height 36 avoids it",
+   "number_rois": {
+    "pot": {
+     "rect": [
+      450,
+      942,
+      113,
+      40
+     ],
+     "scale": 2,
+     "invert": false,
+     "mask": "yellow",
+     "_comment": "pixel-verified: digits x459-552 y946-972 saturated yellow on dark felt. mask=yellow chroma extraction."
+    },
+    "blind_level": {
+     "rect": [
+      400,
+      840,
+      220,
+      34
+     ],
+     "scale": 2,
+     "invert": false,
+     "color": "gray",
+     "_comment": "盲注级别 德州扑克,100/200. 可选, 用于大盲数计算"
+    },
+    "hero_stack": {
+     "rect": [
+      116,
+      1890,
+      102,
+      38
+     ],
+     "scale": 2,
+     "invert": false,
+     "mask": "white",
+     "_comment": "pixel-verified: '3,800' x112-191 y1896-1923 white on dark. mask=white chroma extraction. comma filtered as thousands separator."
+    },
+    "_to_call_note": "removed: placeholder rect produced garbage OCR -> false facing_raise. needs real action-button screenshot calibration."
+   },
+   "bet_rois": [],
+   "action_indicator": {
+    "points": [
+     [
+      130,
+      1830
+     ],
+     [
+      500,
+      1400
+     ],
+     [
+      850,
+      1200
+     ]
+    ],
+    "radius": 30,
+    "label": "dealer_or_turn",
+    "_comment": "hero位置D标记/行动高亮-待标定"
+   },
+   "seat_hints": [
+    [
+     130,
+     1830
+    ],
+    [
+     500,
+     1400
+    ],
+    [
+     850,
+     1200
+    ]
+   ],
+   "_bet_note": "opponent bet rois removed pending calibration; unverified rects OCR noise into phantom bets",
+   "hero_rank_roi": [
+    8,
+    4,
+    40,
+    55
+   ],
+   "hero_suit_roi": [
+    10,
+    62,
+    52,
+    36
+   ],
+   "board_suit_roi": [
+    12,
+    54,
+    36,
+    42
+   ],
+   "_roi_note": "board digit rel x+18..x+42 ink within roi x+8..x+48 -> tight frame x+8 y+4 w40 h55 crops exactly to digit; hero digit/pip larger offset lower. board pip roi x+12 y+54 w36 h42 covers x+18..x+42 y+60..y+96 ink. verified per-roi similarity sweep 2026-12-10."
+  }
+ },
+ "active": "gg_1008x2232"
+}
