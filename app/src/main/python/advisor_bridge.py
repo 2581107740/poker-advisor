@@ -55,12 +55,26 @@ def analyze_frame(buf, width, height):
         st = vision.analyze_screenshot(im, layout=_layout, bank=_bank)
         key = (tuple(st.hero_cards), tuple(st.board_cards),
                round(st.pot, 1), round(st.to_call, 1))
-        if key == _last_key or len(st.hero_cards) != 2:
+
+        def _fmt(cards):
+            return "".join(vision.RANKS[c // 4] + vision.SUITS[c % 4] for c in cards)
+
+        # Diagnostic first: always surface what was actually recognized plus
+        # the real capture resolution, so field calibration needs no adb.
+        if len(st.hero_cards) != 2:
+            diag = (f"res{int(width)}x{int(height)} h{len(st.hero_cards)}"
+                    f"b{len(st.board_cards)} " + _fmt(st.hero_cards) + "/" + _fmt(st.board_cards))
+            if diag != _last_key:
+                _last_key = diag
+                return f"scan|0|{st.confidence:.0%}|{diag}"
+            return "skip"
+        if key == _last_key:
             return "skip"
         _last_key = key
         adv = engine.get_advice(st, rng=_rng)
         reasons = " / ".join(adv.reasoning[:3])
-        return f"{adv.action}|{adv.sizing:g}|{adv.equity:.0%}|{reasons}"
+        hand = _fmt(st.hero_cards) + "/" + _fmt(st.board_cards)
+        return f"{adv.action}|{adv.sizing:g}|{adv.equity:.0%}|{hand} " + reasons
     except Exception:
         log.error("analyze_frame failed\n%s", traceback.format_exc())
         return "error|0|0|see logcat"
