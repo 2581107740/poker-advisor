@@ -17,6 +17,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Set up Python 3.10 for Chaquopy build
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
       - name: Install gradle 8.9 and generate wrapper
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip -O /tmp/gradle.zip
@@ -27,7 +32,8 @@ jobs:
       - name: Build Debug APK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          ./gradlew assembleDebug --no-daemon --stacktrace --warning-mode all
+          echo "python3.10 = $(which python3.10 || echo missing)"
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         if: success()
