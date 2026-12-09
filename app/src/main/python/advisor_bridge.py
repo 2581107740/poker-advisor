@@ -102,7 +102,9 @@ def selftest():
     try:
         _ensure_init()
         import embedded_sample
-        im = vision.coerce_image(embedded_sample.jpeg_bytes())
+        import io as _io
+        from PIL import Image as _Image
+        im = _Image.open(_io.BytesIO(embedded_sample.jpeg_bytes())).convert("RGB")
         st = vision.analyze_screenshot(im, layout=_layout, bank=_bank)
         nt = len(getattr(_bank, "glyphs", {}) or {})
         return (f"selftest|0|{st.confidence:.0%}|tpl{nt} "
