@@ -27,7 +27,12 @@ object OverlayBus {
         Handler(Looper.getMainLooper()).post { listener?.invoke(text) }
     }
 
-    fun subscribe(l: (String) -> Unit) { listener = l }
+    fun subscribe(l: (String) -> Unit) {
+        listener = l
+        // replay the latest status immediately so nothing posted before
+        // the overlay finished attaching is lost
+        Handler(Looper.getMainLooper()).post { listener?.invoke(latest) }
+    }
 }
 
 /**
