@@ -95,6 +95,23 @@ def _fmt(cards):
     return "".join(vision.RANKS[c // 4] + vision.SUITS[c % 4] for c in cards)
 
 
+def selftest():
+    """Boot-time in-app sanity check on the baked real frame. Returns a short
+    wire string the overlay can show, proving templates/layout/vision work
+    inside the APK before any live capture."""
+    try:
+        _ensure_init()
+        import embedded_sample
+        im = vision.coerce_image(embedded_sample.jpeg_bytes())
+        st = vision.analyze_screenshot(im, layout=_layout, bank=_bank)
+        nt = len(getattr(_bank, "glyphs", {}) or {})
+        return (f"selftest|0|{st.confidence:.0%}|tpl{nt} "
+                f"h{len(st.hero_cards)}b{len(st.board_cards)} "
+                + _fmt(st.hero_cards) + "/" + _fmt(st.board_cards))
+    except Exception as e:
+        return "selferr|0|0|" + type(e).__name__ + ":" + str(e)[:40]
+
+
 def analyze_frame(buf, width, height):
     """Analyze one tight-packed RGBA frame; return the overlay wire string.
 
