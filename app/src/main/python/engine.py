@@ -216,6 +216,141 @@ def describe_hand(cards: List[int]) -> str:
 
 # ---------------------------------------------------------------- monte carlo equity
 
+# --- range-based equity (GTO-stage-1 upgrade) ------------------------------
+# Instead of sampling villain cards uniformly at random, sample them from a
+# plausible opening/calling range for the position that raised. This makes the
+# equity estimate far more realistic postflop, because random equity massively
+# overestimates weak hands (villain "could have anything" incl. trash he would
+# never play). Ranges are standard GTO-ish opening ranges by position.
+
+def _combos_for_classes(classes):
+    """Expand range-class tokens like 'A5s','KTo','77','22+' into 2-card combos.
+    Returns list of (c1,c2) card-int tuples. classes is an iterable of tokens."""
+    out = []
+    for tok in classes:
+        tok = tok.strip()
+        if not tok:
+            continue
+        out.extend(_expand_token(tok))
+    # dedupe identical combos
+    seen = set()
+    res = []
+    for c in out:
+        key = (min(c), max(c)) if c[0] != c[1] else (c[0], c[0])
+        if key in seen:
+            continue
+        seen.add(key)
+        res.append(c)
+    return res
+
+
+def _expand_token(tok):
+    """One range token -> list of (c1,c2) combos.
+    Forms: '77' pair, 'A5s' suited, 'A5o' offsuit, 'A5' both, suffix '+' range."""
+    combos = []
+    plus = tok.endswith("+")
+    if plus:
+        tok = tok[:-1]
+    if len(tok) >= 2 and tok[0] == tok[1] and tok[0] in RANKS:  # pair e.g. 77 / 77+
+        r = RANKS.index(tok[0])
+        ranks = range(r, 13) if plus else [r]
+        for rr in ranks:
+            for s1 in range(4):
+                for s2 in range(s1 + 1, 4):
+                    combos.append((rr * 4 + s1, rr * 4 + s2))
+        return combos
+    # two ranks + optional suitedness, e.g. A5s A5o A5
+    if len(tok) < 2:
+        return combos
+    r1ch, r2ch = tok[0], tok[1]
+    if r1ch not in RANKS or r2ch not in RANKS:
+        return combos
+    suited = tok.endswith("s")
+    offsuit = tok.endswith("o")
+    base1 = RANKS.index(r1ch)
+    base2 = RANKS.index(r2ch)
+    # '+' on a non-pair means "this rank or better as the high card" — approximated
+    # by widening the lower rank upward (standard shorthand e.g. A5s+ = A5s..AKs).
+    r2_range = range(base2, base1) if plus else [base2]
+    for r2 in r2_range:
+        if r2 >= base1:
+            r2 = base1 - 1 if base1 > 0 else base1
+        for s1 in range(4):
+            for s2 in range(4):
+                if r1ch == RANKS[base1] and base1 == r2:
+                    continue
+                if suited and s1 != s2:
+                    continue
+                if offsuit and s1 == s2:
+                    continue
+                combos.append((base1 * 4 + s1, r2 * 4 + s2))
+    return combos
+
+
+# Standard 9-max opening ranges by position (GTO-ish, ~tight-aggressive).
+RANGE_BY_POSITION = {
+    "UTG": ["77+", "A9s+", "KTs+", "QTs+", "JTs", "T9s", "AJo+", "KQo"],
+    "MP":  ["55+", "A7s+", "K9s+", "Q9s+", "J9s+", "T9s", "98s", "AJo+", "KQo", "KJo"],
+    "CO":  ["22+", "A2s+", "K8s+", "Q9s+", "J9s+", "T9s", "98s", "87s", "A9o+", "KTo+", "QTo+", "JTo"],
+    "BTN": ["22+", "A2s+", "K5s+", "Q7s+", "J8s+", "T8s+", "98s", "87s", "76s", "A7o+", "K9o+", "Q9o+", "J9o+", "T9o"],
+    "SB":  ["22+", "A2s+", "K7s+", "Q8s+", "J8s+", "T8s+", "98s", "87s", "A8o+", "KTo+", "QTo+"],
+    "BB":  ["22+", "A2s+", "K2s+", "Q5s+", "J7s+", "T7s+", "97s+", "87s", "76s", "A2o+", "K8o+", "Q9o+"],
+}
+
+
+def villain_combos(position: str, facing_raise: bool) -> List[Tuple[int, int]]:
+    """Pick a plausible villain range. When facing a raise the villain is the
+    raiser (tight range by their position); when we face only calls, use the
+    wide BB defend-ish range. Falls back to a default ~25% range."""
+    if facing_raise:
+        toks = RANGE_BY_POSITION.get(position, RANGE_BY_POSITION["MP"])
+    else:
+        toks = RANGE_BY_POSITION.get("BB")
+    combos = _combos_for_classes(toks)
+    return combos
+
+
+def equity_vs_range(hero: List[int], board: List[int], position: str = "MP",
+                    facing_raise: bool = True, iterations: int = 800,
+                    rng: Optional[random.Random] = None) -> float:
+    """Monte-carlo hero equity vs a positional opening range (single villain).
+
+    Villain hole cards are drawn uniformly from the range combos (filtered to
+    exclude cards colliding with hero/board); the remaining board is sampled
+    from the rest of the deck. Falls back to random equity if range is empty.
+    """
+    rng = rng or random.Random()
+    known = set(hero) | set(board)
+    combos = [c for c in villain_combos(position, facing_raise)
+              if c[0] not in known and c[1] not in known]
+    if not combos:
+        return equity_vs_random(hero, board, 1, iterations, rng)
+    deck_all = list(range(52))
+    need_board = 5 - len(board)
+    ev = eval_best_score
+    wins = ties = 0.0
+    n = 0
+    for _ in range(iterations):
+        vc = combos[rng.randrange(len(combos))]
+        v1, v2 = vc
+        blocked = known | {v1, v2}
+        deck = [c for c in deck_all if c not in blocked]
+        if len(deck) < need_board:
+            continue
+        runout_add = rng.sample(deck, need_board) if need_board else []
+        runout = board + runout_add
+        hs = ev(hero + runout)
+        vs = ev([v1, v2] + runout)
+        n += 1
+        if hs > vs:
+            wins += 1.0
+        elif hs == vs:
+            ties += 1.0
+    if n == 0:
+        return equity_vs_random(hero, board, 1, iterations, rng)
+    return (wins + ties * 0.5) / n
+
+
 def equity_vs_random(hero: List[int], board: List[int], n_opponents: int = 1,
                      iterations: int = 1000, rng: Optional[random.Random] = None) -> float:
     """Monte-carlo hero equity (win + tie/2) vs `n_opponents` random hands.
@@ -436,14 +571,22 @@ def get_advice(state, rng: Optional[random.Random] = None) -> Advice:
                       ["no hero cards detected — nothing to advise"], street)
 
     iters = {"preflop": 400, "flop": 500, "turn": 600, "river": 800}.get(street, 500)
-    eq = equity_vs_random(hero, board, n_opponents=min(n_opp, 3),
-                          iterations=iters, rng=rng)
-    reasons.append(f"equity vs {n_opp} random hand(s): {eq:.1%} ({iters} rollouts)")
+    facing = bool(getattr(state, "facing_raise", False)) or to_call > 0
+    # GTO-stage1: when heads-up against a raiser, measure equity vs their
+    # positional opening range instead of vs pure random — random equity
+    # overestimates weak hands badly because real villains never play trash.
+    if n_opp == 1 and facing:
+        eq = equity_vs_range(hero, board, position=pos, facing_raise=True,
+                             iterations=iters, rng=rng)
+        reasons.append(f"equity vs {pos} range: {eq:.1%} ({iters} rollouts)")
+    else:
+        eq = equity_vs_random(hero, board, n_opponents=min(n_opp, 3),
+                              iterations=iters, rng=rng)
+        reasons.append(f"equity vs {n_opp} random hand(s): {eq:.1%} ({iters} rollouts)")
 
     # ---- preflop branch
     if street == "preflop":
         cls = hand_to_class(hero[0], hero[1])
-        facing = bool(getattr(state, "facing_raise", False)) or to_call > 0
         act = preflop_action(hero, pos, facing_raise=facing)
         reasons.append(f"hand class {cls} at {pos}" + (", facing a raise" if facing else ", unopened"))
         conf = 0.8
