@@ -24,12 +24,12 @@ import java.nio.ByteBuffer
 /**
  * MediaProjection -> ImageReader -> RGBA bytes -> python vision+engine.
  *
- * Analysis runs on a worker thread; advice strings are pushed to
- * [OverlayService] via [OverlayBus]. At most one frame in flight —
- * everything else is dropped. Live advisor, not a recorder.
- *
- * CALIBRATION REQUIRED: python/layout.json coordinates must match the
- * device resolution + client layout before real use (see README).
+ * Hardened v2: (a) runs a python self-test on a baked real frame BEFORE live
+ * capture so a broken pipeline surfaces on the overlay even with no table;
+ * (b) counts frames and reports "no frame" explicitly instead of leaving the
+ * overlay stuck on a stale status; (c) never overwrites an error with a
+ * generic "capture running" message; (d) every failure is posted to the
+ * overlay, so field diagnosis needs no adb.
  */
 class CaptureService : Service() {
 
@@ -39,7 +39,9 @@ class CaptureService : Service() {
     private var worker: Handler? = null
     private var workerThread: HandlerThread? = null
     @Volatile private var busy = false
+    @Volatile private var frames = 0
     @Volatile private var errCount = 0
+    @Volatile private var lastErr = ""
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -48,6 +50,22 @@ class CaptureService : Service() {
         startForeground(NOTIF_ID, buildNotification())
         workerThread = HandlerThread("advisor-worker").also { it.start() }
         worker = Handler(workerThread!!.looper)
+        runSelfTest()
+    }
+
+    private fun runSelfTest() {
+        worker?.post {
+            try {
+                val py = Python.getInstance()
+                val bridge = py.getModule("advisor_bridge")
+                val result = bridge.callAttr("selftest").toString()
+                OverlayBus.post(result)
+                Log.i(TAG, "selftest: $result")
+            } catch (t: Throwable) {
+                OverlayBus.post("selffail|0|0|" + t.javaClass.simpleName)
+                Log.e(TAG, "selftest failed", t)
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -55,14 +73,17 @@ class CaptureService : Service() {
             try {
                 val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
                 projection = mpm.getMediaProjection(projectionResultCode, projectionResultData!!)
+                if (projection == null) {
+                    OverlayBus.post("projection=null — redo step2 consent")
+                    return START_STICKY
+                }
                 startCapture()
-                OverlayBus.post("capture running")
             } catch (t: Throwable) {
-                OverlayBus.post("capture err: " + t.javaClass.simpleName + " — reopen app")
-                Log.e(TAG, "projection/capture failed", t)
+                OverlayBus.post("proj err: " + t.javaClass.simpleName)
+                Log.e(TAG, "getMediaProjection failed", t)
             }
         } else if (projectionResultData == null) {
-            OverlayBus.post("no capture consent — redo step2")
+            OverlayBus.post("no consent — redo step2")
         }
         return START_STICKY
     }
@@ -84,11 +105,15 @@ class CaptureService : Service() {
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                 reader!!.surface, null, null
             )
+            if (virtualDisplay == null) {
+                OverlayBus.post("vdisplay=null — no frames will flow")
+                return
+            }
             Log.i(TAG, "capture started ${width}x${height}")
-            OverlayBus.post("capturing ${width}x${height} …")
+            OverlayBus.post("cap ${width}x${height} …")
             scheduleTick(width, height)
         } catch (t: Throwable) {
-            OverlayBus.post("virtualdisplay err: " + t.javaClass.simpleName)
+            OverlayBus.post("vdisplay err: " + t.javaClass.simpleName)
             Log.e(TAG, "startCapture failed", t)
         }
     }
@@ -104,36 +129,48 @@ class CaptureService : Service() {
     }
 
     private fun grabAndAnalyze(width: Int, height: Int) {
+        var image: android.media.Image? = null
         try {
-            val image = reader?.acquireLatestImage()
+            image = reader?.acquireLatestImage()
             if (image == null) {
+                frames++
+                if (frames == 8 || frames % 60 == 0) {
+                    OverlayBus.post("no frame x$frames — screen off or projection stale?")
+                }
                 busy = false
                 return
             }
+            frames++
             val plane = image.planes[0]
             val buffer: ByteBuffer = plane.buffer
-            val pixelStride = plane.pixelStride
             val rowStride = plane.rowStride
-            // tight-pack rows (drop row padding) into RGBA bytes
             val tight = ByteArray(width * height * 4)
             val row = ByteArray(rowStride)
+            buffer.rewind()
             for (y in 0 until height) {
                 buffer.get(row, 0, rowStride)
                 System.arraycopy(row, 0, tight, y * width * 4, width * 4)
             }
-            image.close()
+            image.close(); image = null
 
+            if (frames == 1) {
+                OverlayBus.post("frame ok rowStride=$rowStride — analyzing…")
+            }
             val py = Python.getInstance()
             val bridge = py.getModule("advisor_bridge")
             val adviceText = bridge.callAttr("analyze_frame", tight, width, height).toString()
-            OverlayBus.post(adviceText)
+            if (adviceText != "skip") {
+                OverlayBus.post(adviceText)
+            }
         } catch (t: Throwable) {
             Log.e(TAG, "analyze error", t)
             errCount++
+            lastErr = t.javaClass.simpleName + ":" + (t.message ?: "")
             if (errCount <= 3 || errCount % 20 == 0) {
-                OverlayBus.post("analyze err: " + t.javaClass.simpleName + " x" + errCount)
+                OverlayBus.post("analyze err: $lastErr x$errCount")
             }
         } finally {
+            try { image?.close() } catch (_: Throwable) {}
             busy = false
         }
     }
@@ -171,7 +208,6 @@ class CaptureService : Service() {
         private const val NOTIF_ID = 1001
         private const val TICK_MS = 500L
 
-        // stashed by MainActivity after the user consents (process lifetime)
         var projectionResultCode: Int = 0
         var projectionResultData: Intent? = null
     }
