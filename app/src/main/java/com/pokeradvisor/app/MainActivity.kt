@@ -17,10 +17,11 @@ import com.chaquo.python.android.AndroidPlatform
 /**
  * Permission onboarding + service launcher.
  *
- * Flow: (1) overlay permission via system settings, (2) MediaProjection
- * consent dialog (system-captured screenshot, no root), (3) start
- * CaptureService + OverlayService. The python runtime (Chaquopy) boots here
- * so the first analysis tick is warm.
+ * The overlay starts INDEPENDENTLY of capture so the user can immediately
+ * see the floating card and its self-reported status — no adb needed to
+ * tell whether the overlay service is even alive. Capture starts only
+ * after projection consent, and its failures surface on the overlay text
+ * instead of crashing the process.
  */
 class MainActivity : Activity() {
 
@@ -29,12 +30,16 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (!Python.isStarted()) {
-            Python.start(AndroidPlatform(this))
+        try {
+            if (!Python.isStarted()) {
+                Python.start(AndroidPlatform(this))
+            }
+        } catch (t: Throwable) {
+            // Even if python boot fails, still show UI so user can report it.
         }
 
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        status = TextView(this).apply { text = "poker advisor — permissions needed" }
+        status = TextView(this).apply { text = "poker advisor" }
         val btnOverlay = Button(this).apply {
             text = "1. grant overlay permission"
             setOnClickListener { requestOverlayPermission() }
@@ -62,7 +67,8 @@ class MainActivity : Activity() {
 
     private fun refreshStatus() {
         val overlay = Settings.canDrawOverlays(this)
-        status.text = "overlay: ${if (overlay) "OK" else "missing"}  —  capture: ask once per session"
+        val cap = CaptureService.projectionResultData != null
+        status.text = "overlay: ${if (overlay) "OK" else "missing"}   capture: ${if (cap) "OK" else "missing"}"
     }
 
     private fun requestOverlayPermission() {
@@ -88,28 +94,34 @@ class MainActivity : Activity() {
             } else {
                 Toast.makeText(this, "capture denied", Toast.LENGTH_SHORT).show()
             }
+            refreshStatus()
         }
     }
 
     private fun startServices() {
         if (!Settings.canDrawOverlays(this)) {
-            Toast.makeText(this, "overlay permission first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "grant overlay permission first", Toast.LENGTH_SHORT).show()
             return
         }
+        // Overlay first — independent, must appear even if capture later fails.
+        startSvc(Intent(this, OverlayService::class.java))
+        OverlayBus.post("overlay up — waiting for capture…")
+
         if (CaptureService.projectionResultData == null) {
-            Toast.makeText(this, "capture permission first", Toast.LENGTH_SHORT).show()
+            OverlayBus.post("need step2: grant screen capture")
+            Toast.makeText(this, "now grant screen capture (step2), then start again", Toast.LENGTH_LONG).show()
             return
         }
-        val cap = Intent(this, CaptureService::class.java)
-        val ov = Intent(this, OverlayService::class.java)
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(cap)
-            startForegroundService(ov)
-        } else {
-            startService(cap)
-            startService(ov)
-        }
+        startSvc(Intent(this, CaptureService::class.java))
         Toast.makeText(this, "advisor running — open your poker client", Toast.LENGTH_LONG).show()
+    }
+
+    private fun startSvc(intent: Intent) {
+        try {
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent) else startService(intent)
+        } catch (t: Throwable) {
+            OverlayBus.post("svc start err: ${t.javaClass.simpleName}")
+        }
     }
 
     companion object {
