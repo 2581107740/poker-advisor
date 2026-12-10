@@ -1,0 +1,193 @@
+# gto-solve.yml — TexasSolver 离线批量 GTO 求解管线
+#
+# 结构：
+#   job1 build-solver   : 编译 console 分支，缓存二进制+resources（一次编译，反复用）
+#   job2 solve          : matrix 分片并行跑 solve_batch.py，每片上传 artifact
+#   job3 package-release: 合并产物 + preflop 静态表，打 release（workflow_dispatch 可选）
+#
+# 现实约束设计：
+#   - 免费 runner 2 vCPU / 7GB RAM / 单 job 6h（public repo 不限时；private 2000 分钟/月）
+#   - 单 flop spot 估计 6-15 分钟（accuracy=1%，证据见 docs/EVIDENCE.md），
+#     16 个 archetype 分 4 片，每片 4 个 spot ≈ 25-60 分钟，6h 上限绰绰有余
+#   - 断点续跑：manifest.json 缓存在 GitHub Actions cache 里，重跑自动跳过已完成 spot
+#   - 编译缓存：ccache + binary cache，二次运行免编译
+#
+# 触发：workflow_dispatch 手动（带参数）+ 对 spots/tools 的 push
+name: gto-solve
+
+on:
+  workflow_dispatch:
+    inputs:
+      shard_count:
+        description: "分片数说明：Actions matrix 不能动态展开，改片数需同步改 solve job 的 matrix.shard 列表（当前硬编码 4 片）"
+        default: "4"
+      accuracy:
+        description: "求解精度 %pot（越大越快越粗糙）"
+        default: "1.0"
+      dump_rounds:
+        description: "导出街深 1=flop 2=+turn（体积x36-48）"
+        default: "1"
+      publish_release:
+        description: "完成后是否打 release（true/false）"
+        default: "false"
+  push:
+    paths:
+      - "gto_pipeline/tools/**"
+      - "gto_pipeline/spots.json"
+      - ".github/workflows/gto-solve.yml"
+
+defaults:
+  run:
+    working-directory: gto_pipeline
+
+env:
+  SOLVER_REPO: https://github.com/bupticybee/TexasSolver.git
+  SOLVER_BRANCH: console   # 必须 console 分支！master 是 Qt GUI 工程没有 CMakeLists.txt
+  CACHE_VERSION: v1
+
+jobs:
+  # -------------------------------------------------------------------------
+  build-solver:
+    runs-on: ubuntu-latest
+    outputs:
+      cache-hit: ${{ steps.cache-bin.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore solver binary cache
+        id: cache-bin
+        uses: actions/cache@v4
+        with:
+          path: solver-install
+          key: solver-bin-${{ env.CACHE_VERSION }}-${{ hashFiles('.github/workflows/gto-solve.yml') }}
+
+      - name: Clone TexasSolver (console branch)
+        if: steps.cache-bin.outputs.cache-hit != 'true'
+        run: git clone --depth 1 -b ${{ env.SOLVER_BRANCH }} ${{ env.SOLVER_REPO }} TexasSolver
+
+      - name: Build solver
+        if: steps.cache-bin.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential cmake libomp-dev
+          cd TexasSolver
+          mkdir -p build && cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release
+          make -j"$(nproc)" && make install
+          # install/ 即自包含运行包（console_solver + resources 含 52MB 字典）
+          cp -r ../install "$GITHUB_WORKSPACE/solver-install"
+
+      - name: Smoke test（真跑验证 二进制+字典+求解+dump 全链路）
+        run: |
+          cd solver-install
+          chmod +x ./console_solver || true
+          python3 "$GITHUB_WORKSPACE/gto_pipeline/tools/make_smoke_input.py" smoke_input.txt
+          timeout 300 ./console_solver -i smoke_input.txt
+          test -s smoke_out.json && echo "SMOKE PASS" || (echo "SMOKE FAIL"; exit 1)
+
+      - name: Upload solver package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solver-install
+          path: solver-install
+          retention-days: 30
+
+  # -------------------------------------------------------------------------
+  solve:
+    needs: build-solver
+    runs-on: ubuntu-latest
+    timeout-minutes: 330   # 6h 硬上限内留余量
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]   # 与 shard_count=4 对应；改片数就改这里
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download solver package
+        uses: actions/download-artifact@v4
+        with:
+          name: solver-install
+          path: solver-install
+
+      - name: Restore progress manifest cache
+        uses: actions/cache@v4
+        with:
+          path: out/manifest.json
+          key: solve-manifest-${{ env.CACHE_VERSION }}-${{ github.run_id }}
+          restore-keys: |
+            solve-manifest-${{ env.CACHE_VERSION }}-
+
+      - name: Generate spots.json
+        run: |
+          python3 tools/gen_spots.py --out spots.json             --accuracy "${{ github.event.inputs.accuracy || '1.0' }}"             --dump-rounds "${{ github.event.inputs.dump_rounds || '1' }}"
+
+      - name: Run solver shard
+        run: |
+          chmod +x solver-install/console_solver || true
+          python3 tools/solve_batch.py \
+            --spots spots.json \
+            --solver solver-install/console_solver \
+            --out out \
+            --work work \
+            --shard ${{ matrix.shard }}/4 \
+            --timeout-per-spot 2400 \
+          || test $? -eq 2   # 部分失败不阻塞 artifact 上传
+        env:
+          OMP_NUM_THREADS: "2"
+
+      - name: Upload shard artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strategy-shard-${{ matrix.shard }}
+          path: |
+            out/*.strategy.json.gz
+            out/manifest.json
+          retention-days: 90
+
+      - name: Upload failed-spot logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solver-logs-shard-${{ matrix.shard }}
+          path: work/**/solver_stdout.log
+          retention-days: 14
+
+  # -------------------------------------------------------------------------
+  package:
+    needs: solve
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: shards
+
+      - name: Merge + preflop tables + index
+        run: |
+          mkdir -p dist
+          cp shards/strategy-shard-*/*.strategy.json.gz dist/ 2>/dev/null || true
+          python3 tools/gen_preflop_tables.py --out dist/preflop_tables.json
+          python3 tools/build_index.py --dist dist --shards shards --out dist/index.json
+          ls -la dist/
+
+      - name: Upload merged dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gto-dataset
+          path: dist
+          retention-days: 90
+
+      - name: Create release
+        if: github.event.inputs.publish_release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gto-data-${{ github.run_number }}
+          name: GTO dataset run ${{ github.run_number }}
+          body: |
+            TexasSolver 离线批量求解产物。preflop_tables.json 是静态参考表（非 solver 输出），
+            *.strategy.json.gz 是 postflop solver 真实输出解析结果。schema 见 docs/SCHEMA.md。
+          files: dist/**
