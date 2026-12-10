@@ -27,6 +27,9 @@ on:
       dump_rounds:
         description: "导出街深 1=flop 2=+turn（体积x36-48）"
         default: "1"
+      spots_file:
+        description: "spots 输入文件（默认 spots.json 全量；诊断用 gto_pipeline/diag_spots.json）"
+        default: "gto_pipeline/spots.json"
       publish_release:
         description: "完成后是否打 release（true/false）"
         default: "false"
@@ -115,7 +118,13 @@ jobs:
 
       - name: Generate spots.json
         run: |
-          python3 gto_pipeline/tools/gen_spots.py --out spots.json             --accuracy "${{ github.event.inputs.accuracy || '1.0' }}"             --dump-rounds "${{ github.event.inputs.dump_rounds || '1' }}"
+          SPOTS_IN="${{ github.event.inputs.spots_file || 'gto_pipeline/spots.json' }}"
+          if [ "$SPOTS_IN" = "gto_pipeline/spots.json" ]; then
+            python3 gto_pipeline/tools/gen_spots.py --out spots.json             --accuracy "${{ github.event.inputs.accuracy || '1.0' }}"             --dump-rounds "${{ github.event.inputs.dump_rounds || '1' }}"
+          else
+            cp "$SPOTS_IN" spots.json
+            echo "using custom spots file $SPOTS_IN"
+          fi
 
       - name: Run solver shard
         run: |
