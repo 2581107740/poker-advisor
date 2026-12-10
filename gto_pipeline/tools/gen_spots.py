@@ -47,16 +47,16 @@ RANGE_BTN_OPEN = (
 # BB 防守 BTN 的范围（call open，约 55-60% 的较宽防守近似；已剔除 3bet 主力大牌的权重简化版）
 RANGE_BB_DEFEND = (
     "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,"
-    "AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,"
+    "AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o:0.7,A8o:0.5,A5o:0.5,"
     "AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,"
-    "KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,"
-    "KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,"
-    "QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,"
-    "QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,"
-    "JTo,J9o,J8o,J7o:0.5,"
-    "JT,J9,J8,J7,J6,J5,J4,J3,J2,"
-    "T9o,T8o,T7o:0.5,T9,T8,T7,T6,"
-    "98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43"
+    "KQo:0.7,KJo:0.5,KTo:0.5,"
+    "KQ,KJ,KT,K9,K8,K7,K6,K5,"
+    "QJo:0.5,QTo:0.5,"
+    "QJ,QT,Q9,Q8,Q7,Q6,"
+    "JTo:0.5,J9o:0.5,"
+    "JT,J9,J8,J7,"
+    "T9o:0.5,T9,T8,T7,"
+    "98,97,87,86,76,75,65,54"
 )
 
 # 更紧的 UTG vs BB 场景（可选第二套）
