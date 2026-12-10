@@ -1,0 +1,55 @@
+# gto-diag.yml — 一次性内存/管线诊断：跑 narrow vs real range 两个 spot，上传完整 solver stdout
+name: gto-diag
+on:
+  workflow_dispatch:
+
+env:
+  CACHE_VERSION: v1
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gto-pipeline
+
+      - name: Restore solver binary cache
+        id: cache-bin
+        uses: actions/cache@v4
+        with:
+          path: solver-install
+          key: solver-bin-${{ env.CACHE_VERSION }}-${{ hashFiles('.github/workflows/gto-solve.yml') }}
+
+      - name: Download solver artifact fallback (if no cache)
+        if: steps.cache-bin.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: solver-install
+          path: solver-install
+
+      - name: Run diagnostic batch
+        run: |
+          chmod +x solver-install/console_solver || true
+          ls -la solver-install/ | head
+          python3 gto_pipeline/tools/solve_batch.py \
+            --spots gto_pipeline/diag_spots.json \
+            --solver solver-install/console_solver \
+            --out diag_out \
+            --work diag_work \
+            --shard 0/1 \
+            --timeout-per-spot 1500 \
+          || echo "batch exited $?"
+          echo "=== manifest ==="
+          cat diag_out/manifest.json 2>/dev/null || echo "no manifest"
+
+      - name: Upload diag results (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gto-diag-results
+          path: |
+            diag_out/**
+            diag_work/**
+          retention-days: 30
