@@ -1,0 +1,2455 @@
+{
+ "schema_version": 1,
+ "kind": "texassolver_postflop_spots",
+ "note": "preflop 不在此文件：TexasSolver set_board 要求 3/4/5 张牌，无法解 preflop；preflop 静态范围表由 gen_preflop_tables.py 产出。",
+ "spots": [
+  {
+   "id": "flop__dryhigh__Kh7d2c",
+   "street": "flop",
+   "category": "dry_high",
+   "desc": "K高彩虹干板",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Kh,7d,2c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__dryhigh__Qh7c2d",
+   "street": "flop",
+   "category": "dry_high",
+   "desc": "Q高彩虹干板",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Qh,7c,2d",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__ahigh__Ah8c3d",
+   "street": "flop",
+   "category": "ace_high",
+   "desc": "A高干板",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Ah,8c,3d",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__ahigh__Ah9h4c",
+   "street": "flop",
+   "category": "ace_high_twotone",
+   "desc": "A高两花",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Ah,9h,4c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__khigh__Kh9c6c",
+   "street": "flop",
+   "category": "king_high_twotone",
+   "desc": "K高两花带连",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Kh,9c,6c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__khigh__KdTh5h",
+   "street": "flop",
+   "category": "king_high_twotone",
+   "desc": "KT5两花",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Kd,Th,5h",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__wetlow__9h8h6d",
+   "street": "flop",
+   "category": "wet_low_connected",
+   "desc": "986两花强连接",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "9h,8h,6d",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__wetlow__8c7c5h",
+   "street": "flop",
+   "category": "wet_low_connected",
+   "desc": "875两花强连接",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "8c,7c,5h",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__lowconn__7h6h5c",
+   "street": "flop",
+   "category": "low_connected_monotoneish",
+   "desc": "765两花极湿",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "7h,6h,5c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__lowconn__6d5c4h",
+   "street": "flop",
+   "category": "low_connected",
+   "desc": "654彩虹顺面",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "6d,5c,4h",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__paired__KK7h2d",
+   "street": "flop",
+   "category": "paired_high",
+   "desc": "对K面",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Kh,Kd,7c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__paired__88Ah3c",
+   "street": "flop",
+   "category": "paired_low_ace",
+   "desc": "对8带A",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "8h,8d,Ac",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__paired__TT5h5c",
+   "street": "flop",
+   "category": "paired_mid",
+   "desc": "对T面",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Th,Td,5c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__mono__Ah9h4h",
+   "street": "flop",
+   "category": "monotone",
+   "desc": "A高单花面",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Ah,9h,4h",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__mono__Jh7h3h",
+   "street": "flop",
+   "category": "monotone",
+   "desc": "J高单花面",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Jh,7h,3h",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  },
+  {
+   "id": "flop__midconn__QhJh9c",
+   "street": "flop",
+   "category": "broadway_wet",
+   "desc": "QJ9两花高连接",
+   "scenario": "SRP BTN(ip) vs BB(oop), 100bb",
+   "board": "Qh,Jh,9c",
+   "pot": 20,
+   "effective_stack": 190,
+   "range_ip": "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,A9o:0.5,A8o:0.5,A7o:0.5,A5o,KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,JT,J9,J8s,J7s,J6s,J9o:0.5,T9,T8s,T7s,T6s,T9o:0.5,98,97s,96s,87,86s,85s,76,75s,65,64s,54",
+   "range_oop": "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,KQo,KJo,KTo,K9o,K8o,K7o:0.5,K6o:0.5,K5o:0.5,KQ,KJ,KT,K9,K8,K7,K6,K5,K4,K3,K2,QJo,QTo,Q9o,Q8o:0.5,Q7o:0.5,QJ,QT,Q9,Q8,Q7,Q6,Q5,Q4,Q3,Q2,JTo,J9o,J8o,J7o:0.5,JT,J9,J8,J7,J6,J5,J4,J3,J2,T9o,T8o,T7o:0.5,T9,T8,T7,T6,98o,97o,98,97,96,87o,87,86,85,76o,76,75,65o,65,64,54o,54,53,43",
+   "bet_sizes": [
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "oop",
+     "street": "river",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "flop",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "raise",
+     "sizes": [
+      60
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "turn",
+     "type": "allin"
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "bet",
+     "sizes": [
+      33,
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "raise",
+     "sizes": [
+      75
+     ]
+    },
+    {
+     "player": "ip",
+     "street": "river",
+     "type": "allin"
+    }
+   ],
+   "allin_threshold": 0.67,
+   "thread_num": 2,
+   "accuracy": 1.0,
+   "max_iteration": 200,
+   "print_interval": 20,
+   "use_isomorphism": 1,
+   "dump_rounds": 1
+  }
+ ]
+}
