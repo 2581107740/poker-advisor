@@ -36,10 +36,6 @@ on:
       - "gto_pipeline/spots.json"
       - ".github/workflows/gto-solve.yml"
 
-defaults:
-  run:
-    working-directory: gto_pipeline
-
 env:
   SOLVER_REPO: https://github.com/bupticybee/TexasSolver.git
   SOLVER_BRANCH: console   # 必须 console 分支！master 是 Qt GUI 工程没有 CMakeLists.txt
@@ -119,12 +115,12 @@ jobs:
 
       - name: Generate spots.json
         run: |
-          python3 tools/gen_spots.py --out spots.json             --accuracy "${{ github.event.inputs.accuracy || '1.0' }}"             --dump-rounds "${{ github.event.inputs.dump_rounds || '1' }}"
+          python3 gto_pipeline/tools/gen_spots.py --out spots.json             --accuracy "${{ github.event.inputs.accuracy || '1.0' }}"             --dump-rounds "${{ github.event.inputs.dump_rounds || '1' }}"
 
       - name: Run solver shard
         run: |
           chmod +x solver-install/console_solver || true
-          python3 tools/solve_batch.py \
+          python3 gto_pipeline/tools/solve_batch.py \
             --spots spots.json \
             --solver solver-install/console_solver \
             --out out \
@@ -170,8 +166,8 @@ jobs:
         run: |
           mkdir -p dist
           cp shards/strategy-shard-*/*.strategy.json.gz dist/ 2>/dev/null || true
-          python3 tools/gen_preflop_tables.py --out dist/preflop_tables.json
-          python3 tools/build_index.py --dist dist --shards shards --out dist/index.json
+          python3 gto_pipeline/tools/gen_preflop_tables.py --out dist/preflop_tables.json
+          python3 gto_pipeline/tools/build_index.py --dist dist --shards shards --out dist/index.json
           ls -la dist/
 
       - name: Upload merged dataset artifact
