@@ -150,13 +150,16 @@ jobs:
             out/manifest.json
           retention-days: 90
 
-      - name: Upload failed-spot logs
-        if: failure()
+      - name: Upload solver work logs (always, for diagnosis)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: solver-logs-shard-${{ matrix.shard }}
-          path: work/**/solver_stdout.log
+          path: |
+            work/**/*.log
+            work/**/input.txt
           retention-days: 14
+          if-no-files-found: ignore
 
   # -------------------------------------------------------------------------
   package:
