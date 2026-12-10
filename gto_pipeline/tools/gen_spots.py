@@ -33,10 +33,10 @@ RANGE_BTN_OPEN = (
     "AA,KK,QQ,JJ,TT,99,88,77,66,55,44,33,22,"
     "AK,AQ,AJ,AT,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,"
     "A9o:0.5,A8o:0.5,A7o:0.5,A5o,"
-    "KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,KTo:0.5,"
-    "QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,QJo:0.5,QTo:0.5,"
-    "JT,J9,J8s,J7s,J6s,J9o:0.5,"
-    "T9,T8s,T7s,T6s,T9o:0.5,"
+    "KQ,KJ,KT,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,K9o:0.5,"
+    "QJ,QT,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,"
+    "JT,J9,J8s,J7s,J6s,"
+    "T9,T8s,T7s,T6s,"
     "98,97s,96s,"
     "87,86s,85s,"
     "76,75s,"
@@ -44,20 +44,32 @@ RANGE_BTN_OPEN = (
     "54"
 )
 
+
 # BB 防守 BTN 的范围（call open，约 55-60% 的较宽防守近似；已剔除 3bet 主力大牌的权重简化版）
 RANGE_BB_DEFEND = (
     "AA:0.3,KK:0.3,QQ:0.4,JJ:0.5,TT:0.6,99,88,77,66,55,44,33,22,"
-    "AKo:0.5,AQo:0.7,AJo:0.8,ATo,A9o:0.7,A8o:0.5,A5o:0.5,"
-    "AKs:0.6,AQs,AJ,AT,A9,A8,A7,A6,A5,A4,A3,A2,"
-    "KQo:0.7,KJo:0.5,KTo:0.5,"
-    "KQ,KJ,KT,K9,K8,K7,K6,K5,"
-    "QJo:0.5,QTo:0.5,"
-    "QJ,QT,Q9,Q8,Q7,Q6,"
-    "JTo:0.5,J9o:0.5,"
-    "JT,J9,J8,J7,"
-    "T9o:0.5,T9,T8,T7,"
-    "98,97,87,86,76,75,65,54"
+    "AKs:0.6,AKo:0.5,"
+    "AQs,AQo:0.7,"
+    "AJs,AJo:0.8,"
+    "ATs,ATo,"
+    "A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,"
+    "A9o:0.7,A8o:0.5,A5o:0.5,"
+    "KQs,KQo:0.7,"
+    "KJs,KJo:0.5,"
+    "KTs,KTo:0.5,"
+    "K9s,K8s,K7s,K6s,K5s,"
+    "QJs,QJo:0.5,"
+    "QTs,QTo:0.5,"
+    "Q9s,Q8s,Q7s,Q6s,"
+    "JTs,JTo:0.5,"
+    "J9s,J9o:0.5,"
+    "J8s,J7s,"
+    "T9s,T9o:0.5,"
+    "T8s,T7s,"
+    "98s,97s,87s,86s,76s,75s,65s,54s"
 )
+
+
 
 # 更紧的 UTG vs BB 场景（可选第二套）
 RANGE_UTG_OPEN = (
